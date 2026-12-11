@@ -82,4 +82,30 @@ class CalculatorTest extends TestCase
 
         $this->calculator->divide(10, 0);
     }
+
+    // VALIDATIE TESTS
+
+    public function testAddWithText()
+    {
+        $this->expectException(Exception::class);
+        $this->calculator->add("test", 3);
+    }
+
+    public function testSubtractWithText()
+    {
+        $this->expectException(Exception::class);
+        $this->calculator->subtract("test", 3);
+    }
+
+    public function testMultiplyWithText()
+    {
+        $this->expectException(Exception::class);
+        $this->calculator->multiply("test", 3);
+    }
+
+    public function testDivideWithText()
+    {
+        $this->expectException(Exception::class);
+        $this->calculator->divide("test", 3);
+    }
 }
